@@ -13,7 +13,6 @@ import { Button } from "@/components/ui/button";
 import { RESUME_DATA } from "@/data/resume-data";
 import { ProjectCard } from "@/components/ProjectCard";
 import Blogs from "@/components/Blogs";
-import { getLastFmRecentTracks } from "@/lib";
 
 export const metadata: Metadata = {
   description: RESUME_DATA.summary,
@@ -22,11 +21,6 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-  const { track: recentTracks } = await getLastFmRecentTracks(
-    "isthisandywandy"
-  );
-  const latestTrack = recentTracks[0];
-  const latestTrackDisplay = `${latestTrack.artist["#text"]} &mdash; ${latestTrack.name}`;
 
   return (
     <main className="relative scroll-my-12 overflow-auto print:p-12">
@@ -48,19 +42,6 @@ export default async function Page() {
                   {RESUME_DATA.location.label}
                 </a>
               </p>
-              <p className="max-w-md items-center text-pretty font-mono text-xs text-neutral-500 dark:text-neutral-400">
-                <a
-                  className="inline-flex gap-x-1.5 align-baseline leading-none hover:underline decoration-transparent hover:decoration-neutral-400 font-normal"
-                  href={latestTrack.url}
-                  target="_blank"
-                >
-                  <Music4Icon className="h-3 w-3" />{" "}
-                  <span
-                    dangerouslySetInnerHTML={{ __html: latestTrackDisplay }}
-                  ></span>
-                </a>
-              </p>
-            </div>
             <div className="flex gap-x-1 pt-1 font-mono text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
               {RESUME_DATA.contact.email ? (
                 <Button
