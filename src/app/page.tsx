@@ -3,12 +3,7 @@ import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Metadata } from "next";
 import { Section } from "@/components/ui/section";
-import {
-  GlobeIcon,
-  MailIcon,
-  Music4Icon,
-  PhoneIcon,
-} from "lucide-react";
+import { GlobeIcon, MailIcon, Music4Icon, PhoneIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RESUME_DATA } from "@/data/resume-data";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -21,7 +16,6 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-
   return (
     <main className="relative scroll-my-12 overflow-auto print:p-12">
       <section className="space-y-8 print:space-y-6">
@@ -42,69 +36,71 @@ export default async function Page() {
                   {RESUME_DATA.location.label}
                 </a>
               </p>
-            <div className="flex gap-x-1 pt-1 font-mono text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
-              {RESUME_DATA.contact.email ? (
-                <Button
-                  className="h-8 w-8"
-                  variant="outline"
-                  size="icon"
-                  asChild
-                >
-                  <a href={`mailto:${RESUME_DATA.contact.email}`}>
-                    <MailIcon className="h-4 w-4" />
-                  </a>
-                </Button>
-              ) : null}
-              {RESUME_DATA.contact.tel ? (
-                <Button
-                  className="h-8 w-8"
-                  variant="outline"
-                  size="icon"
-                  asChild
-                >
-                  <a href={`tel:${RESUME_DATA.contact.tel}`}>
-                    <PhoneIcon className="h-4 w-4" />
-                  </a>
-                </Button>
-              ) : null}
-              {RESUME_DATA.contact.socials.map((social) => (
-                <Button
-                  key={social.name}
-                  className="h-8 w-8"
-                  variant="outline"
-                  size="icon"
-                  asChild
-                >
-                  <a href={social.url}>
-                    <social.icon className="h-4 w-4" />
-                  </a>
-                </Button>
-              ))}
-            </div>
-            <div className="hidden flex-col gap-x-1 font-mono text-sm text-muted-foreground print:flex">
-              {RESUME_DATA.contact.email ? (
-                <a
-                  className="inline-flex items-center gap-x-2"
-                  href={`mailto:${RESUME_DATA.contact.email}`}
-                >
-                  <MailIcon className="h-3 w-3" />
+              <div className="flex gap-x-1 pt-1 font-mono text-sm text-neutral-500 dark:text-neutral-400 print:hidden">
+                {RESUME_DATA.contact.email ? (
+                  <Button
+                    className="h-8 w-8"
+                    variant="outline"
+                    size="icon"
+                    asChild
+                  >
+                    <a href={`mailto:${RESUME_DATA.contact.email}`}>
+                      <MailIcon className="h-4 w-4" />
+                    </a>
+                  </Button>
+                ) : null}
+                {RESUME_DATA.contact.tel ? (
+                  <Button
+                    className="h-8 w-8"
+                    variant="outline"
+                    size="icon"
+                    asChild
+                  >
+                    <a href={`tel:${RESUME_DATA.contact.tel}`}>
+                      <PhoneIcon className="h-4 w-4" />
+                    </a>
+                  </Button>
+                ) : null}
+                {RESUME_DATA.contact.socials.map((social) => (
+                  <Button
+                    key={social.name}
+                    className="h-8 w-8"
+                    variant="outline"
+                    size="icon"
+                    asChild
+                  >
+                    <a href={social.url}>
+                      <social.icon className="h-4 w-4" />
+                    </a>
+                  </Button>
+                ))}
+              </div>
+              <div className="hidden flex-col gap-x-1 font-mono text-sm text-muted-foreground print:flex">
+                {RESUME_DATA.contact.email ? (
+                  <a
+                    className="inline-flex items-center gap-x-2"
+                    href={`mailto:${RESUME_DATA.contact.email}`}
+                  >
+                    <MailIcon className="h-3 w-3" />
 
-                  <span className="underline">{RESUME_DATA.contact.email}</span>
-                </a>
-              ) : null}
-              {RESUME_DATA.contact.tel ? (
-                <a
-                  className="inline-flex items-center gap-x-2"
-                  href={`tel:${RESUME_DATA.contact.tel}`}
-                >
-                  <PhoneIcon className="h-3 w-3" />
+                    <span className="underline">
+                      {RESUME_DATA.contact.email}
+                    </span>
+                  </a>
+                ) : null}
+                {RESUME_DATA.contact.tel ? (
+                  <a
+                    className="inline-flex items-center gap-x-2"
+                    href={`tel:${RESUME_DATA.contact.tel}`}
+                  >
+                    <PhoneIcon className="h-3 w-3" />
 
-                  <span className="underline">{RESUME_DATA.contact.tel}</span>
-                </a>
-              ) : null}
+                    <span className="underline">{RESUME_DATA.contact.tel}</span>
+                  </a>
+                ) : null}
+              </div>
             </div>
           </div>
-
           <div className="relative h-28 w-28">
             <Image
               className="rounded-full object-cover"
