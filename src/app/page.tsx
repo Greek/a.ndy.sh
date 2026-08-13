@@ -10,6 +10,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import Blogs from "@/components/Blogs";
 import { getLastFmRecentTracks } from "@/lib";
 
+// hmm
 export const metadata: Metadata = {
   description: RESUME_DATA.summary,
 };
