@@ -18,6 +18,9 @@ export interface LastFmTrack {
     size: string;
   }>;
   mbid?: string;
+  "@attr"?: {
+    nowplaying?: string;
+  }
 }
 
 export interface LastFmArtist {
